@@ -11,7 +11,7 @@ Nesne Yönelimli Programlama dönem projesi. Kampüs kayıp eşya bürosu için 
 
 | | |
 |---|---|
-| Öğrenci | **Salih Buğra Bülbül** - [Öğrenci numaranız] |
+| Öğrenci | **Salih Buğra Bülbül** - [132530008] |
 | Grup | [Grup kodu, ör. G06] |
 | GitHub Projects panosu | [pano bağlantısı] |
 
