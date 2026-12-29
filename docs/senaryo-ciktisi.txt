@@ -1,0 +1,202 @@
+
+== S1 - Yeni bir cüzdan kaydedilir ve listede bekleyen olarak görünür
+  BAŞARILI: KE-0001 numarasıyla kaydedildi. Saklama süresi 18.03.2027 tarihinde doluyor.
+  [OK]   Kayıt başarılı
+  [OK]   Takip numarası KE-0001 verildi
+  [OK]   Aramada 1 kayıt, durumu Bekliyor
+  [OK]   Kaydeden görevli olarak oturumdaki kişi tutuldu
+
+== S2 - Adı boş eşya kaydedilmek istenir
+  REDDEDİLDİ: Eşya adı boş bırakılamaz.
+  [OK]   Kayıt reddedildi
+  [OK]   Depoda kayıt oluşmadı
+
+== S3 - Gelecek tarihli ve kimlik numarası eksik kayıtlar
+  REDDEDİLDİ: Bulunma tarihi bugünden ileri bir tarih olamaz.
+  [OK]   Yarın tarihli kayıt reddedildi
+  REDDEDİLDİ: Kimlik belgesi kaydında belgedeki 11 haneli T.C. kimlik numarası girilmelidir.
+  [OK]   Kimlik no'su 11 hane olmayan kimlik belgesi reddedildi
+  [OK]   Depoda kayıt oluşmadı
+
+== S4 - Kimlik kartı belgedeki kişiden başkasına teslim edilmek istenir
+  REDDEDİLDİ: Kimlik belgesi yalnızca belgenin sahibine teslim edilir. Girilen kimlik numarası belgedekiyle aynı değil.
+  [OK]   Teslim reddedildi
+  [OK]   Depodaki durum Bekliyor kaldı, teslim kaydı yok
+
+== S5 - Kimlik kartı sahibine teslim edilir, sonra ikinci kez teslim denenir
+  BAŞARILI: KE-0001 (Öğrenci kartı) Ayşe Demir adlı kişiye teslim edildi.
+  [OK]   İlk teslim başarılı
+  [OK]   Durum Teslim edildi
+  [OK]   Teslim eden görevli kaydedildi
+  REDDEDİLDİ: KE-0001 daha önce Ayşe Demir adlı kişiye 20.12.2026 tarihinde teslim edildi. İkinci kez teslim edilemez.
+  [OK]   İkinci teslim reddedildi
+  [OK]   İlk teslim alan kişi değişmedi
+
+== S6 - Seri numarası kayıtlı kulaklık yanlış, sonra doğru seri numarasıyla istenir
+  REDDEDİLDİ: Seri numarası kayıttaki eşyayla eşleşmiyor. Eşya teslim edilmedi.
+  [OK]   Yanlış seri no reddedildi, durum Bekliyor
+  BAŞARILI: KE-0001 (Kablosuz kulaklık) Ayşe Demir adlı kişiye teslim edildi.
+  [OK]   Doğru seri no (büyük/küçük harf farkı önemsiz) ile teslim edildi
+
+== S7 - Genel eşya kısa tarifle istenir, eksik bilgiyle istenir
+  REDDEDİLDİ: Teslim alan kişi eşyayı en az 10 karakterle tarif etmelidir (renk, içerik, ayırt edici işaret).
+  [OK]   10 karakterden kısa tarif reddedildi
+  REDDEDİLDİ: Geçerli bir telefon numarası girilmelidir (en az 10 hane).
+  [OK]   Geçersiz telefonla teslim reddedildi
+  [OK]   Durum Bekliyor kaldı
+
+== S8 - Saklama süresi dolmamış ve dolmuş eşyalar elden çıkarılmak istenir
+  [OK]   Süresi dolanlar listesinde yalnızca şemsiye var
+  REDDEDİLDİ: KE-0001 için saklama süresi 10.03.2027 tarihinde doluyor. Bu tarihten önce elden çıkarılamaz.
+  [OK]   10 günlük eşya elden çıkarılamadı
+  BAŞARILI: KE-0002 (Şemsiye) elden çıkarıldı: Bağış.
+  [OK]   120 günlük eşya elden çıkarıldı
+  [OK]   Elden çıkarma türü ve yapan yönetici kaydedildi
+  REDDEDİLDİ: KE-0002 elden çıkarıldığı için teslim edilemez.
+  [OK]   Elden çıkarılan eşya teslim edilemedi
+
+== S9 - Takip numarası, metin, kategori ve durumla arama (uygulamanın örnek kayıtları)
+  [OK]   KE-0002 ile kulaklık bulundu
+  [OK]   ke2 yazımı da takip numarası olarak tanındı
+  [OK]   'çanta' metni sırt çantasını buldu
+  [OK]   Genel eşya kategorisinde 5 kayıt
+  [OK]   Teslim edilmiş tek kayıt termos
+
+== S10 - Görevli girişi: doğru parola, yanlış parola, olmayan kullanıcı
+  BAŞARILI: Hoş geldiniz, Selin Aydın.
+  [OK]   Doğru parola ile yönetici girişi yapıldı
+  REDDEDİLDİ: Kullanıcı adı veya parola hatalı.
+  REDDEDİLDİ: Kullanıcı adı veya parola hatalı.
+  [OK]   Yanlış parola reddedildi
+  [OK]   Olmayan kullanıcıda da aynı mesaj verildi (hangisinin yanlış olduğu söylenmez)
+  [OK]   Kullanıcı adı büyük harfle yazılsa da görevli girişi yapıldı
+
+== S11 - Görevli rolündeki kullanıcı elden çıkarma yapamaz, yönetici yapabilir
+  REDDEDİLDİ: Elden çıkarma işlemini yalnızca yönetici yapabilir.
+  [OK]   Görevli reddedildi, durum Bekliyor
+  BAŞARILI: KE-0001 (Şemsiye) elden çıkarıldı: Bağış.
+  [OK]   Yönetici elden çıkardı
+
+== S12 - Elden çıkarma türü ve açıklaması: kimlik belgesi yalnızca kuruma iade edilir
+  REDDEDİLDİ: Kimlik / kart kategorisindeki eşyalar 'İmha' yoluyla elden çıkarılamaz. İzin verilenler: İlgili kuruma iade.
+  [OK]   Kimlik belgesinin imhası reddedildi
+  REDDEDİLDİ: Elden çıkarma açıklaması en az 10 karakter olmalıdır (kime bağışlandı, nasıl imha edildi, hangi kuruma verildi).
+  [OK]   10 karakterden kısa açıklama reddedildi
+  [OK]   Durum Bekliyor kaldı
+  BAŞARILI: KE-0001 (Öğrenci kartı) elden çıkarıldı: İlgili kuruma iade.
+  [OK]   Kuruma iade kabul edildi
+
+== S13 - Kayıp ilanı kaydı: eksik telefon, kimliksiz kimlik ilanı, geçerli ilan
+  REDDEDİLDİ: İlan sahibine ulaşmak için geçerli bir telefon numarası girilmelidir (en az 10 hane).
+  [OK]   Telefonu eksik ilan reddedildi
+  REDDEDİLDİ: Kimlik belgesi ilanında sahibin T.C. kimlik numarası zorunludur; bulunan belgeyle karşılaştırılır.
+  [OK]   Sahibinin T.C. no'su olmayan kimlik ilanı reddedildi
+  BAŞARILI: KI-0001 kaydedildi. Şu an büroda benzer bir eşya yok; yeni eşya kaydedildiğinde karşılaştırılacak.
+  [OK]   Geçerli ilan açık olarak kaydedildi
+
+== S14 - İlan ile bulunan eşya eşleştirilir; aynı eşya ikinci ilana bağlanamaz
+  Aday KE-0001 puan 100: Ad benzer: cüzdanım; Renk aynı: Kahverengi; Yer benzer: kütüphane; Kayıptan sonraki 3 gün içinde bulunmuş
+  [OK]   Yalnızca kayıptan sonra bulunan cüzdan aday (kulaklık ve eski cüzdan değil)
+  [OK]   Ad, renk, yer ve tarih uyumuyla yüksek puan
+  BAŞARILI: KI-0001, KE-0001 (Deri cüzdan) ile eşleştirildi. Sahibine haber verin: Ayşe Demir, 05321112233. Eşya geldiğinde teslim, kategorinin teslim şartıyla yapılır.
+  [OK]   İlan eşleşti
+  [OK]   Eşleşmiş cüzdan ikinci ilanın adayları arasında yok
+  REDDEDİLDİ: KE-0001 daha önce KI-0001 ile eşleştirildi. Bir eşya yalnızca bir ilanla eşleştirilebilir.
+  [OK]   İkinci ilanla eşleştirme reddedildi, ilan açık kaldı
+  [OK]   Eşleşmiş ilan başka bir eşyayla eşleştirilemedi
+
+== S15 - Yeni eşya kaydedilince benzeyen açık ilanlar önerilir; eşleşmiş eşya elden çıkarılamaz
+  Öneri KI-0001 puan 100: Ad benzer: öğrenci, kartı; Renk aynı: Mavi; Yer benzer: yemekhane; Kayıptan sonraki 3 gün içinde bulunmuş; Belgedeki kimlik numarası ilan sahibininkiyle aynı
+  [OK]   Yalnızca kimlik numarası tutan ilan önerildi
+  [OK]   Kimlik numarası farklı olan ilan (başkasının kartı) önerilmedi
+  BAŞARILI: KI-0001, KE-0001 (Öğrenci kimlik kartı) ile eşleştirildi. Sahibine haber verin: Can Yılmaz, 05321112233. Eşya geldiğinde teslim, kategorinin teslim şartıyla yapılır.
+  REDDEDİLDİ: KE-0001, KI-0001 numaralı ilanla eşleştirildi. Sahibi Can Yılmaz (05321112233) bulunduğu için elden çıkarılamaz.
+  [OK]   Süresi dolmuş olsa da sahibi bulunan eşya elden çıkarılamadı
+  [OK]   Eşleşmiş eşya için artık öneri yapılmıyor
+
+== S16 - İstatistikler (uygulamanın örnek kayıtları)
+  Toplam 7, bekleyen 5, teslim 1, elden çıkan 1, süresi dolan 1, sahibine ulaşma %50, ort. teslim 2 gün
+  [OK]   7 eşya, 5'i bekliyor
+  [OK]   1 teslim, 1 elden çıkarma: sahibine ulaşma %50
+  [OK]   Süresi dolan 1 eşya (şemsiye)
+  [OK]   Termos bulunduktan 2 gün sonra teslim edilmiş
+  [OK]   Kategori satırlarının toplamı genel toplamla aynı
+  [OK]   3 açık ilan, eşleşen yok
+
+== S17 - Bekleyen eşya düzenlenir; teslim edilmiş eşya ve ilanlı eşyanın kategorisi değiştirilemez
+  BAŞARILI: KE-0001 güncellendi. Saklama süresi 18.03.2027 tarihinde doluyor.
+  [OK]   Ad ve renk düzeltildi, kaydeden bilgisi korundu
+  [OK]   Adı boşaltan düzenleme reddedildi, kayıt değişmedi
+  REDDEDİLDİ: KE-0001, KI-0001 ilanıyla eşleştiği için kategorisi değiştirilemez.
+  [OK]   İlanla eşleşmiş eşyanın kategorisi değiştirilemedi
+  REDDEDİLDİ: KE-0002 teslim edildi; işlemi tamamlanmış eşya düzenlenemez.
+  [OK]   Teslim edilmiş eşya düzenlenemedi
+
+== S18 - Açık ilan düzenlenir; eşleşmiş ilan düzenlenemez
+  BAŞARILI: KI-0001 güncellendi. Büroda bu ilana benzeyen 0 eşya var.
+  [OK]   Eşya adı ve telefon düzeltildi, ilan açık kaldı
+  REDDEDİLDİ: KI-0001 eşleşti; yalnızca açık ilan düzenlenebilir.
+  [OK]   Eşleşmiş ilan düzenlenemedi
+
+== S19 - Yönetici görevli ekler; görevli ekleyemez; kurallara uymayan hesaplar reddedilir
+  REDDEDİLDİ: Görevli eklemeyi yalnızca yönetici yapabilir.
+  [OK]   Görevli rolündeki kullanıcı hesap ekleyemedi
+  [OK]   Alınmış kullanıcı adı reddedildi
+  [OK]   Türkçe karakterli kullanıcı adı reddedildi
+  REDDEDİLDİ: Parola en az 8 karakter olmalıdır.
+  [OK]   8 karakterden kısa / rakamsız parola reddedildi
+  [OK]   Tekrarı tutmayan parola reddedildi
+  BAŞARILI: Ali Veli (ali.veli) görevli olarak eklendi.
+  [OK]   Yönetici yeni görevli ekledi (kullanıcı adı küçük harfe çevrildi)
+  [OK]   Yeni görevli kendi parolasıyla giriş yaptı
+
+== S20 - Hesap pasife alınır: kendini ve son yöneticiyi pasife alamaz, pasif hesap giriş yapamaz
+  REDDEDİLDİ: Kendi hesabınızı pasife alamazsınız.
+  [OK]   Yönetici kendini pasife alamadı
+  BAŞARILI: Murat Çelik pasife alındı; artık giriş yapamaz.
+  [OK]   Pasife alınan görevli giriş yapamadı
+  [OK]   Yeniden aktif edilen görevli giriş yaptı
+  [OK]   İki yönetici varken biri diğerini pasife aldı
+  [OK]   Son aktif yönetici kendini pasife alamadı
+
+== S21 - Görevli kendi parolasını değiştirir
+  REDDEDİLDİ: Mevcut parola hatalı.
+  [OK]   Eski parola yanlışken değiştirilemedi
+  [OK]   Eskisiyle aynı yeni parola reddedildi
+  BAŞARILI: Parolanız değiştirildi. Bir sonraki girişte yeni parolayı kullanın.
+  [OK]   Yeni parolayla giriş yapıldı, eski parola artık geçmiyor
+
+== S22 - Ziyaretçi giriş yapmadan kayıp ilanı bırakır; görevli ilanı listede görür
+  [OK]   Eşya adı boş ilan reddedildi
+  BAŞARILI: İlanınız alındı. İlan numaranız: KI-0001
+
+Bu numarayı not edin. Eşyanız bulunursa sizi arayacağız; ilan numaranız ve telefonunuzla durumu buradan da sorgulayabilirsiniz.
+  [OK]   İlan alındı, ilan numarası KI-0001 verildi
+  [OK]   Görevli ilanı açık listede görüyor; kaydeden: ziyaretçi
+
+== S23 - Aynı telefonla en fazla 3 açık ilan bırakılabilir
+  REDDEDİLDİ: Bu telefon numarasıyla zaten 3 açık ilanınız var. Yeni ilan için büro görevlisine başvurun.
+  [OK]   Dördüncü ilan reddedildi
+  [OK]   Başka telefonla ilan kabul edildi
+
+== S24 - Ziyaretçi ilanını sorgular: yanlış telefon, açık, eşleşti, teslim edildi
+  REDDEDİLDİ: Bu ilan numarası ve telefonla eşleşen bir ilan bulunamadı. Bilgileri kontrol edin.
+  [OK]   Yanlış telefon ve olmayan ilan aynı mesajla reddedildi
+  BAŞARILI: KI-0001: İlanınız açık. Henüz benzer bir eşya bulunmadı; bulunduğunda sizi arayacağız.
+  [OK]   Açık ilan, benzer eşya yok
+  BAŞARILI: KI-0001: İlanınız açık. Büroda eşyanıza benzeyen kayıtlar var; görevli inceleyip sizi arayacak.
+  [OK]   Benzer eşya var denildi ama eşyanın ayrıntısı gösterilmedi
+  BAŞARILI: KI-0001: Eşyanız bulundu!
+
+Kimliğinizle kayıp eşya bürosuna gelin ve görevliye bu takip numarasını söyleyin: KE-0001. Teslim sırasında eşyayı tarif etmeniz istenecek.
+  [OK]   Eşleşen ilan: eşyanız bulundu, takip no verildi
+  BAŞARILI: KI-0001: Eşyanız 20.12.2026 tarihinde teslim edildi.
+  [OK]   Teslimden sonra: eşyanız teslim edildi
+
+== S25 - Herkes şifresiz ekranda bekleyen eşyaları görür; gizli bilgiler gösterilmez
+  [OK]   Yalnızca sahibini bekleyen eşya listelendi (teslim edilen yok)
+  [OK]   Listede tarif, renk, seri no, kimlik no ve bulan kişi yok
+  [OK]   Ad ve takip no ile arama çalıştı
+  [OK]   Tarifteki bilgiyle arama yapılamadı
+
+Toplam: 95 kontrol başarılı, 0 kontrol hatalı.

@@ -1,0 +1,117 @@
+<Pro    ject Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>KayipEsyaTakip</AssemblyName>
+    <RootNamespace>KayipEsya.UI</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KayipEsya.Entities\KayipEsya.Entities.csproj" />
+    <ProjectReference Include="..\KayipEsya.DAL\KayipEsya.DAL.csproj" />
+    <ProjectReference Include="..\KayipEsya.BLL\KayipEsya.BLL.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="AnaForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="AnaForm.Designer.cs">
+      <DependentUpon>AnaForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="BaglantiFormu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BaglantiFormu.Designer.cs">
+      <DependentUpon>BaglantiFormu.cs</DependentUpon>
+    </Compile>
+    <Compile Update="EldenCikarmaForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="EldenCikarmaForm.Designer.cs">
+      <DependentUpon>EldenCikarmaForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="EsyaKayitForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="EsyaKayitForm.Designer.cs">
+      <DependentUpon>EsyaKayitForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="GirisFormu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GirisFormu.Designer.cs">
+      <DependentUpon>GirisFormu.cs</DependentUpon>
+    </Compile>
+    <Compile Update="GorevliForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="GorevliForm.Designer.cs">
+      <DependentUpon>GorevliForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="IlanKayitForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="IlanKayitForm.Designer.cs">
+      <DependentUpon>IlanKayitForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="ParolaForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ParolaForm.Designer.cs">
+      <DependentUpon>ParolaForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="TeslimForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="TeslimForm.Designer.cs">
+      <DependentUpon>TeslimForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="EsyalarSayfasi.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="EsyalarSayfasi.Designer.cs">
+      <DependentUpon>EsyalarSayfasi.cs</DependentUpon>
+    </Compile>
+    <Compile Update="IlanlarSayfasi.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="IlanlarSayfasi.Designer.cs">
+      <DependentUpon>IlanlarSayfasi.cs</DependentUpon>
+    </Compile>
+    <Compile Update="IstatistikSayfasi.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="IstatistikSayfasi.Designer.cs">
+      <DependentUpon>IstatistikSayfasi.cs</DependentUpon>
+    </Compile>
+    <Compile Update="GorevlilerSayfasi.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="GorevlilerSayfasi.Designer.cs">
+      <DependentUpon>GorevlilerSayfasi.cs</DependentUpon>
+    </Compile>
+    <Compile Update="VitrinForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="VitrinForm.Designer.cs">
+      <DependentUpon>VitrinForm.cs</DependentUpon>
+    </Compile>
+    <Compile Update="ZiyaretciForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ZiyaretciForm.Designer.cs">
+      <DependentUpon>ZiyaretciForm.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <!-- Sunucu, port, veritabanı ve kullanıcı yerel baglanti.json dosyasındadır (.gitignore). Parola hiçbir dosyada tutulmaz. -->
+  <ItemGroup>
+    <None Update="baglanti.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
