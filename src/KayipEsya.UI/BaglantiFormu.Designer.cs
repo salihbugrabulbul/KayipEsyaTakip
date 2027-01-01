@@ -143,7 +143,7 @@ partial class BaglantiFormu
         //
         this.lblMesaj.Location = new System.Drawing.Point(15, 232);
         this.lblMesaj.Name = "lblMesaj";
-        this.lblMesaj.Size = new System.Drawing.Size(410, 48);
+        this.lblMesaj.Size = new System.Drawing.Size(410, 96);
         this.lblMesaj.Text = "Bölüm sunucusunun bilgilerini girin. Sunucu yoksa örnek veriyle çalışabilirsiniz.";
         //
         // BaglantiFormu
@@ -151,7 +151,7 @@ partial class BaglantiFormu
         this.AcceptButton = this.btnBaglan;
         this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        this.ClientSize = new System.Drawing.Size(440, 292);
+        this.ClientSize = new System.Drawing.Size(440, 340);
         this.Controls.Add(this.lblSunucu);
         this.Controls.Add(this.txtSunucu);
         this.Controls.Add(this.lblPort);

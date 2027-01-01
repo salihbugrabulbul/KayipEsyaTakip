@@ -76,8 +76,10 @@ public sealed class DepoSeti
     /// <summary>Bölüm MySQL sunucusuna bağlı depolar.</summary>
     public static DepoSeti MySql(string sunucu, uint port, string veritabani, string kullanici, string parola)
     {
-        var baglanti = new MySqlBaglantisi(sunucu, port, veritabani, kullanici, parola);
+        var baglanti = MySqlBaglantisi.Kur(sunucu, port, veritabani, kullanici, parola);
         return new DepoSeti(new MySqlEsyaDeposu(baglanti), new MySqlGorevliDeposu(baglanti),
-            new MySqlIlanDeposu(baglanti), $"MySQL - {veritabani}");
+            new MySqlIlanDeposu(baglanti),
+            // Veritabanı adı öğrenci kullanıcı adını içerebildiği için ekranda (ve videoda) gösterilmez.
+            "MySQL (bölüm sunucusu)");
     }
 }

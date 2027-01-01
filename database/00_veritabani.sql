@@ -1,18 +1,15 @@
--- Kayıp Eşya Takip | 00 - Bölüm MySQL sunucusunda kendi veritabanını oluştur
--- MySQL Workbench'te bölüm sunucusuna kişisel kullanıcı adın ve parolanla bağlan.
--- İlk bağlantıda Default Schema boş kalsın. Parolanı bu dosyaya yazma.
+-- Kayıp Eşya Takip | 00 - Bölüm MySQL sunucusunda proje veritabanını seç
+-- MySQL Workbench'te bölüm sunucusuna kişisel kullanıcı adın (öğrenci numaran) ve parolanla bağlan.
+-- Fakülte dışındaysan önce üniversite VPN'ini aç. Parolanı bu dosyaya yazma.
 --
--- 1. Aşağıdaki İKİ satırda da 20261234 yerine kendi öğrenci numaranı yaz.
---    Sunucunun zorunlu bir ad kuralı varsa ona uygun adı kullan.
---    Dosyanın tamamını birden çalıştırma: önce yalnız CREATE satırını seçip çalıştır.
-CREATE DATABASE `kayipesya_20261234`
-  DEFAULT CHARACTER SET utf8mb4
-  COLLATE utf8mb4_0900_ai_ci;
-
--- 2. CREATE başarılıysa USE satırını çalıştır.
+-- Sunucuda her öğrenciye hazır bir veritabanı açılmıştır: db_<ogrenci_no>.
+-- Öğrenci hesabının yeni veritabanı oluşturma yetkisi yoktur (CREATE DATABASE -> Error 1044),
+-- bu yüzden proje tabloları bu hazır veritabanına kurulur.
+--
+-- 1. Aşağıdaki satırda OGRENCINO yerine öğrenci numaranı yaz, sonra iki satırı çalıştır.
 SET NAMES utf8mb4;
-USE `kayipesya_20261234`;
+USE db_OGRENCINO;   -- OGRENCINO yerine kendi öğrenci numaranı yaz
 
--- 3. Sonuç kendi veritabanının adı olmalı. Uygulamanın bağlantı ekranına da bu adı yazacaksın.
---    Ardından aynı bağlantıda 01_tablolar.sql dosyasını aç.
+-- 2. Sonuç kendi veritabanının adı olmalı. Uygulamanın bağlantı ekranına da bu adı yazacaksın.
+--    Ardından aynı bağlantıda 01_tablolar.sql, 02_ornek_veri.sql ve 03_kontrol.sql dosyalarını sırayla çalıştır.
 SELECT DATABASE() AS secili_sema;

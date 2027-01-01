@@ -46,8 +46,8 @@ public partial class BaglantiFormu : Form
     }
 
     // Parolada baştaki/sondaki boşluk geçerli olabilir; parolayı kırpmıyoruz.
-    private MySqlBaglantisi BaglantiOlustur() =>
-        new(txtSunucu.Text.Trim(), (uint)numPort.Value, txtVeritabani.Text.Trim(), txtKullanici.Text.Trim(), txtParola.Text);
+    private MySqlBaglantisi BaglantiKur() =>
+        MySqlBaglantisi.Kur(txtSunucu.Text.Trim(), (uint)numPort.Value, txtVeritabani.Text.Trim(), txtKullanici.Text.Trim(), txtParola.Text);
 
     private void BtnSina_Click(object? sender, EventArgs e)
     {
@@ -56,12 +56,14 @@ public partial class BaglantiFormu : Form
         Cursor = Cursors.WaitCursor;
         try
         {
-            BaglantiOlustur().Sina();
-            lblMesaj.Text = "Bağlantı başarılı. Devam etmek için Bağlan'a basın.";
+            var baglanti = BaglantiKur();
+            lblMesaj.Text = baglanti.SslModu == MySqlConnector.MySqlSslMode.VerifyFull
+                ? "Bağlantı başarılı. Devam etmek için Bağlan'a basın."
+                : "Bağlantı başarılı (şifreli; sunucu sertifikası doğrulanamadı). Devam etmek için Bağlan'a basın.";
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            lblMesaj.Text = "Bağlanılamadı. Sunucu, port, veritabanı, kullanıcı ve parolayı kontrol edin.";
+            lblMesaj.Text = MySqlBaglantisi.HataAciklamasi(ex);
         }
         finally
         {
@@ -88,9 +90,14 @@ public partial class BaglantiFormu : Form
             depolar.Ilan.Listele(null);
             depolar.Gorevli.KullaniciAdiylaGetir("");
         }
-        catch (Exception)
+        catch (MySqlConnector.MySqlException ex) when (ex.ErrorCode == MySqlConnector.MySqlErrorCode.NoSuchTable)
         {
-            lblMesaj.Text = "Bağlanılamadı veya tablolar eksik. Bilgileri ve database/01_tablolar.sql kurulumunu kontrol edin.";
+            lblMesaj.Text = "Bağlandı, ancak tablolar yok. Önce database/01_tablolar.sql ve 02_ornek_veri.sql betiklerini çalıştırın.";
+            return;
+        }
+        catch (Exception ex)
+        {
+            lblMesaj.Text = MySqlBaglantisi.HataAciklamasi(ex);
             return;
         }
         finally

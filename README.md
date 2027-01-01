@@ -11,7 +11,7 @@ Nesne Yönelimli Programlama dönem projesi. Kampüs kayıp eşya bürosu için 
 
 | | |
 |---|---|
-| Öğrenci | **Salih Buğra Bülbül** - [132530008] |
+| Öğrenci | **Salih Buğra Bülbül** - 132530008 |
 | Grup | [Grup kodu, ör. G06] |
 | GitHub Projects panosu | [pano bağlantısı] |
 
@@ -58,11 +58,11 @@ Bu hesaplar yalnızca deneme içindir. Sunumdan sonra **Görevliler** sayfasınd
 
 ### MySQL veritabanını kurma
 
-MySQL Workbench'te bölüm sunucusuna kişisel kullanıcı adınız ve parolanızla bağlanın. Betikleri sırayla çalıştırın:
+Fakülte dışındaysanız önce üniversitenin VPN bağlantısını açın. MySQL Workbench'te bölüm sunucusuna kişisel kullanıcı adınız (öğrenci numaranız) ve parolanızla bağlanın. Betikleri sırayla çalıştırın:
 
 | Sıra | Dosya | Ne yapar? |
 |---|---|---|
-| 1 | `database/00_veritabani.sql` | Kişisel veritabanını oluşturur. İki satırdaki `20261234` yerine kendi öğrenci numaranızı yazın. Önce yalnız `CREATE`, sonra `USE` satırını çalıştırın. |
+| 1 | `database/00_veritabani.sql` | Bölümün açtığı hazır veritabanını (`db_ogrencino`) seçer. Öğrenci hesabı yeni veritabanı açamaz. |
 | 2 | `database/01_tablolar.sql` | `kategori`, `gorevli`, `esya`, `teslim_kaydi` ve `kayip_ilani` tablolarını, anahtarları ve kısıtları oluşturur. |
 | 3 | `database/02_ornek_veri.sql` | 3 kategori, 2 görevli hesabı, 7 eşya ve 3 kayıp ilanı ekler. İki kez çalıştırılırsa kayıtlar çoğalmaz. |
 | 4 | `database/03_kontrol.sql` | Salt okunur. Senaryolardan sonra tablolardaki durumu kontrol etmek için kullanılır. |
@@ -71,7 +71,7 @@ Her betiğin başındaki `SELECT DATABASE()` sonucu kendi veritabanınızın ad�
 
 ### Uygulamayı MySQL'e bağlama
 
-Ana ekranda **Veritabanına bağlan**'a basın. Açılan bağlantı ekranına sunucu adresini, portu (genelde 3306), veritabanının tam adını, kullanıcı adınızı ve parolanızı yazın. Önce **Bağlantıyı Sına**'ya, ardından **Bağlan**'a basın. Sol menünün altında "MySQL - veritabanı adı" yazmalıdır.
+Ana ekranda **Veritabanına bağlan**'a basın. Açılan bağlantı ekranına sunucu adresini, bölümün verdiği portu, veritabanının tam adını, kullanıcı adınızı ve parolanızı yazın. Önce **Bağlantıyı Sına**'ya, ardından **Bağlan**'a basın. Sol menünün altında "MySQL - veritabanı adı" yazmalıdır.
 
 Her açılışta aynı bilgileri yazmamak için `src/KayipEsya.UI/baglanti.ornek.json` dosyasını aynı klasöre `baglanti.json` adıyla kopyalayıp doldurabilirsiniz:
 
@@ -79,7 +79,7 @@ Her açılışta aynı bilgileri yazmamak için `src/KayipEsya.UI/baglanti.ornek
 {
   "Sunucu": "SUNUCU_ADRESI",
   "Port": 3306,
-  "Veritabani": "kayipesya_OGRENCINO",
+  "Veritabani": "db_OGRENCINO",
   "Kullanici": "KULLANICI_ADI"
 }
 ```

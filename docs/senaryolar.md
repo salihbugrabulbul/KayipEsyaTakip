@@ -3,7 +3,7 @@
 Senaryolar üç şekilde denenir:
 
 1. **Otomatik:** `tests/KayipEsya.Senaryolar` projesi senaryoları iş katmanı ve bellek depoları üzerinde çalıştırır. Komut: `dotnet run --project tests/KayipEsya.Senaryolar`. Tarih 20.12.2026 olarak sabitlenmiştir. Çıktısı `senaryo-ciktisi.txt` dosyasındadır. Son çalıştırmada 95 kontrolün 95'i başarılı oldu.
-2. **Yerel MySQL 8:** Aynı iş katmanı, MySQL depolarıyla yerel bir MySQL 8 sunucusunda 30 kontrolle denendi. Bu denemede giriş, eşleştirme, UNIQUE ihlali (1062), eşzamanlı teslim, düzenleme, görevli ekleme, pasife alma ve parola değiştirme kontrol edildi, 30'u da başarılı oldu.
+2. **Yerel MySQL 8:** Aynı iş katmanı, MySQL depolarıyla yerel bir MySQL 8 sunucusunda 33 kontrolle denendi. Bu denemede giriş, eşleştirme, UNIQUE ihlali (1062), eşzamanlı teslim, düzenleme, görevli ekleme, pasife alma, parola değiştirme ve ziyaretçi ilanı kontrol edildi, 33 kontrolün hepsi başarılı oldu.
 3. **Ekrandan (bölüm sunucusu):** Her senaryo uygulama ekranlarından denenir. "Ekranda gerçekleşen" sütunu o deneme sırasında doldurulur. Reddedilen işlemlerden sonra MySQL Workbench'te `database/03_kontrol.sql` çalıştırılarak tablodaki durumun değişmediği kontrol edilir.
 
 Örnek hesaplar: `yonetici / Yonetici123` (yönetici), `gorevli / Gorevli123` (görevli).
